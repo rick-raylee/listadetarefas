@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#6366f1">
+  <meta name="description" content="Lista de tarefas minimalista e responsiva">
+  <title>Minhas Tarefas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Cabeçalho do aplicativo -->
+    <header class="app-header">
+      <div class="app-header__brand">
+        <svg class="app-header__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 11l3 3L22 4"/>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+        <h1 class="app-header__title">Minhas Tarefas</h1>
+      </div>
+      <p class="app-header__subtitle">Organize seu dia com simplicidade</p>
+    </header>
+
+    <main class="app-main">
+      <!-- Formulário para adicionar nova tarefa -->
+      <section class="add-task" aria-labelledby="add-task-heading">
+        <h2 id="add-task-heading" class="visually-hidden">Adicionar nova tarefa</h2>
+        <form id="add-task-form" class="add-task__form" autocomplete="off">
+          <label for="task-input" class="visually-hidden">Nova tarefa</label>
+          <input
+            type="text"
+            id="task-input"
+            class="add-task__input"
+            placeholder="O que você precisa fazer?"
+            maxlength="200"
+            required
+          >
+          <button type="submit" class="btn btn--primary add-task__btn" aria-label="Adicionar tarefa">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            <span>Adicionar</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Estatísticas e ações em lote -->
+      <section class="stats" aria-live="polite">
+        <div class="stats__item stats__item--pending">
+          <span class="stats__label">Pendentes</span>
+          <span id="pending-count" class="stats__value">0</span>
+        </div>
+        <div class="stats__item stats__item--completed">
+          <span class="stats__label">Concluídas</span>
+          <span id="completed-count" class="stats__value">0</span>
+        </div>
+        <button
+          type="button"
+          id="clear-completed-btn"
+          class="btn btn--ghost stats__clear"
+          disabled
+          aria-label="Limpar todas as tarefas concluídas"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          </svg>
+          <span>Limpar concluídas</span>
+        </button>
+      </section>
+
+      <!-- Lista de tarefas -->
+      <section class="task-list-section" aria-labelledby="task-list-heading">
+        <h2 id="task-list-heading" class="visually-hidden">Lista de tarefas</h2>
+        <ul id="task-list" class="task-list" role="list"></ul>
+        <p id="empty-state" class="empty-state" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M8 12h8"/>
+          </svg>
+          Nenhuma tarefa ainda. Adicione a primeira acima!
+        </p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Dados salvos localmente no seu navegador</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
